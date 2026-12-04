@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- (1) Izin internet: letakkan di atas tag <application> -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- (2) Di dalam tag <application>, ubah atribut theme menjadi: -->
+    <!--     android:theme="@style/Theme.BKK"                       -->
+    <application
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.BKK">
+        <!-- atribut lain bawaan template biarkan saja -->
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- (3) Daftarkan halaman detail -->
+        <activity
+            android:name=".ui.DetailActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.MainActivity" />
+    </application>
+</manifest>
+
